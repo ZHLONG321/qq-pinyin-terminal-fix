@@ -1,4 +1,4 @@
-"""从源码构建 64 位 QQ 拼音代理和查找工具。"""
+"""Build the x64 QQ Pinyin proxy and layout tool."""
 
 import hashlib
 import os
@@ -62,6 +62,8 @@ def main() -> None:
         sdk / 'Lib' / sdk_version / name for name in ('ucrt/x64', 'um/x64')]]))
     staged = work / 'QQPinyin.ime'
     commands = [
+        [str(tools / 'cl.exe'), '/nologo', '/utf-8', '/std:c++17', '/W4', '/WX', '/O2', '/MT', '/EHsc', '/c',
+         '/Fo' + str(work / 'center.obj'), str(ROOT / 'src/center.cpp')],
         [str(tools / 'cl.exe'), '/nologo', '/utf-8', '/W3', '/O2', '/MT', '/c',
          '/Fo' + str(work / 'hde64.obj'), str(ROOT / 'third_party/hde64/hde64.c')],
         [str(tools / 'cl.exe'), '/nologo', '/utf-8', '/std:c++17', '/W4', '/WX', '/O2', '/MT', '/EHsc', '/c',
@@ -70,6 +72,7 @@ def main() -> None:
         [str(tools / 'cl.exe'), '/nologo', '/utf-8', '/std:c++17', '/W4', '/WX', '/O2', '/MT', '/EHsc', '/LD',
          '/Fo' + str(work / 'ime_proxy.obj'), '/Fd' + str(work / 'ime_proxy.pdb'),
          str(ROOT / 'src/ime_proxy.cpp'), str(work / 'ime_proxy_asm.obj'), str(work / 'qq_layout.obj'), str(work / 'hde64.obj'),
+         str(work / 'center.obj'), 'user32.lib', 'advapi32.lib', 'iphlpapi.lib',
          '/link', '/DEF:' + str(ROOT / 'src/ime_proxy.def'), '/OUT:' + str(staged),
          '/IMPLIB:' + str(work / 'ime_proxy.lib'), '/Brepro', '/DYNAMICBASE', '/NXCOMPAT'],
         [str(tools / 'cl.exe'), '/nologo', '/utf-8', '/std:c++17', '/W4', '/WX', '/O2', '/MT', '/EHsc',

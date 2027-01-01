@@ -1,6 +1,6 @@
 [project]
-name = "qq-pinyin-terminal-fix"
+name = "qq-pinyin-fix"
 version = "0.1.0"
-description = "修复 QQ 拼音在 Windows Terminal 中不显示候选框的问题"
+description = "QQ 拼音修复工具，支持 Terminal 候选框修复和用户中心 GDI 监控"
 requires-python = ">=3.11"
 dependencies = []

@@ -4,6 +4,7 @@
 #include <cstring>
 #include <cwchar>
 #include "qq_layout.h"
+#include "center.h"
 #include <exception>
 #include <utility>
 
@@ -45,10 +46,11 @@ static BOOL CALLBACK initialize(PINIT_ONCE, PVOID, PVOID*) {
         ZeroMemory(exports, sizeof(exports));
         return FALSE;
     }
+    center::start();
     length = GetModuleFileNameW(nullptr, path, ARRAYSIZE(path));
     if (!length || length >= ARRAYSIZE(path)) return TRUE;
     name = wcsrchr(path, L'\\');
-    if (!name || _wcsicmp(name + 1, L"WindowsTerminal.exe")) return TRUE;
+    if (!name || _wcsicmp(name + 1, L"WindowsTerminal.exe") || !center::terminalEnabled()) return TRUE;
     HMODULE tsf = GetModuleHandleW(L"QQPinyinTSF.dll");
     if (tsf) {
         try {
